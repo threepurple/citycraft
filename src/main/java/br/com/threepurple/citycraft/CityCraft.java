@@ -10,7 +10,10 @@ public class CityCraft {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CityCraft() {
-        ModItems.register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());
-        LOGGER.info("CityCraft 0.1.0 initialized. A living city starts here!");
+        var modEventBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
+        ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModCreativeTabs.register(modEventBus);
+        LOGGER.info("CityCraft 0.1.0 initialized. Generator prototype registered.");
     }
 }
